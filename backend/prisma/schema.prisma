@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Car {
+  id           String      @id @default(uuid())
+  make         String
+  model        String
+  variant      String
+  price        Float
+  bodyType     String
+  mileage      Float
+  safetyRating Float
+  description  String
+  imageUrl     String?
+  images       CarImage[]
+  reviews      Review[]
+  shortlists   Shortlist[]
+}
+
+model CarImage {
+  id      String @id @default(uuid())
+  url     String
+  car     Car    @relation(fields: [carId], references: [id])
+  carId   String
+}
+
+model Review {
+  id      String @id @default(uuid())
+  rating  Int
+  comment String
+  author  String
+  car     Car    @relation(fields: [carId], references: [id])
+  carId   String
+}
+
+model Shortlist {
+  id     String @id @default(uuid())
+  userId String // Mock user ID for session
+  car    Car    @relation(fields: [carId], references: [id])
+  carId  String
+}
